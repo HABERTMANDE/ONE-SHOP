@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="ONE — Everything you need in ONE place. Shop products, gifts, merchandise and professional printing services."
+    >
+
+    <meta
+        name="theme-color"
+        content="#0b0b0b"
+    >
+
+    <title>ONE — Everything You Need</title>
+
+    <!-- Main stylesheet - PWP + Currency styles are now ONLY here -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- =====================================================
+         ADDED: NOTIFICATION STYLES ONLY
+         PWP styles deleted from here - they are in style.css
+    ====================================================== -->
+    <style>
+
+        /* ===== NOTIFICATION TOAST ===== */
+
+        .one-toast-wrap
+        {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translate(-50%, 20px);
+
+            z-index: 10000;
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            max-width: 92vw;
+
+            padding: 14px 20px;
+
+            border-radius: 100px;
+            border: 1px solid rgba(198, 161, 91, 0.65);
+
+            background: #0b0b0b;
+            color: #ffffff;
+
+            font-size: 14px;
+            font-weight: 700;
+
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+
+            transition:
+                opacity 0.3s ease,
+                transform 0.3s ease,
+                visibility 0.3s ease;
+        }
+
+        .one-toast-wrap.show
+        {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0);
+        }
+
+        .one-toast-icon
+        {
+            flex-shrink: 0;
+
+            width: 28px;
+            height: 28px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 50%;
+
+            background: #c6a15b;
+            color: #0b0b0b;
+
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+        .one-toast-text
+        {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Cart badge pulse when item added */
+        #cart-count.pulse
+        {
+            animation: cartPulse 0.4s ease;
+        }
+
+        @keyframes cartPulse
+        {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 450px)
+        {
+            .one-toast-wrap
+            {
+                bottom: 16px;
+                padding: 12px 16px;
+                font-size: 13px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="site-header">
+
+        <div class="container header-content">
+
+            <!-- =================================================
+                 LOGO
+            ================================================== -->
+
+            <a
+                href="#home"
+                class="logo"
+                aria-label="ONE Home"
+            >
+                ONE
+            </a>
+
+            <!-- =================================================
+                 DESKTOP NAVIGATION
+            ================================================== -->
+
+            <nav
+                class="main-nav"
+                aria-label="Main navigation"
+            >
+
+                <a href="#home">
+                    Home
+                </a>
+
+                <a href="#shop">
+                    Shop
+                </a>
+
+                <a href="#categories">
+                    Categories
+                </a>
+
+                <!-- ===== ADDED: PWP SHOP LINK ===== -->
+
+                <a href="#pwp-shop">
+                    PWP Shop
+                </a>
+
+                <a href="#about">
+                    About
+                </a>
+
+                <a href="#contact">
+                    Contact
+                </a>
+
+            </nav>
+
+            <!-- =================================================
+                 HEADER ACTIONS
+            ================================================== -->
+
+            <div class="header-actions">
+
+                <!-- Search -->
+
+                <button
+                    type="button"
+                    class="search-toggle"
+                    id="search-toggle"
+                    aria-label="Search products"
+                    aria-expanded="false"
+                >
+                    🔍
+                </button>
+
+                <!-- Cart -->
+
+                <button
+                    type="button"
+                    class="cart-button"
+                    id="cart-button"
+                    aria-label="Open shopping cart"
+                >
+
+                    Cart
+
+                    <span id="cart-count">
+                        0
+                    </span>
+
+                </button>
+
+                <!-- Mobile menu -->
+
+                <button
+                    type="button"
+                    class="mobile-menu-button"
+                    id="mobile-menu-button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- =====================================================
+             SEARCH PANEL
+        ====================================================== -->
+
+        <div
+            class="search-panel"
+            id="search-panel"
+        >
+
+            <div class="container">
+
+                <div class="search-box">
+
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Search products..."
+                        aria-label="Search products"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =====================================================
+             MOBILE NAVIGATION
+        ====================================================== -->
+
+        <nav
+            class="mobile-nav"
+            id="mobile-nav"
+            aria-label="Mobile navigation"
+        >
+
+            <a href="#home">
+                Home
+            </a>
+
+            <a href="#shop">
+                Shop
+            </a>
+
+            <a href="#categories">
+                Categories
+            </a>
+
+            <!-- ===== ADDED: PWP SHOP LINK MOBILE ===== -->
+
+            <a href="#pwp-shop">
+                PWP Shop
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+            <a href="#contact">
+                Contact
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+    <main>
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section
+            class="hero"
+            id="home"
+        >
+
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <!-- Hero label -->
+
+                    <p class="hero-label">
+                        ONE COMMERCE
+                    </p>
+
+                    <!-- Main heading -->
+
+                    <h1>
+                        Everything you need.
+                        <br>
+                        In ONE place.
+                    </h1>
+
+                    <!-- Description -->
+
+                    <p class="hero-description">
+
+                        Discover products, gifts,
+                        merchandise and professional
+                        printing services — all brought
+                        together in ONE place.
+
+                    </p>
+
+                    <!-- Hero actions -->
+
+                    <div class="hero-actions">
+
+                        <button
+                            type="button"
+                            class="primary-button"
+                            id="shop-now-button"
+                        >
+                            Shop Now
+                        </button>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="explore-button"
+                        >
+                            Explore
+                        </button>
+
+                        <!-- ===== ADDED: PWP HERO BUTTON ===== -->
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="pwp-hero-button"
+                            onclick="document.getElementById('pwp-shop').scrollIntoView({behavior:'smooth'})"
+                        >
+                            Shop Praise With Praise
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================================
+             CATEGORIES
+        ================================================== -->
+
+        <section
+            class="categories"
+            id="categories"
+        >
+
+            <div class="container">
+
+                <!-- Section heading -->
+
+                <p class="section-label">
+                    EXPLORE
+                </p>
+
+                <h2>
+                    Shop by Category
+                </h2>
+
+                <!-- Category grid -->
+
+                <div
+                    class="category-grid"
+                    id="category-grid"
+                >
+
+                    <!-- Apparel -->
+
+                    <button
+                        type="button"
+                        class="category-card"
+                        data-category="Apparel"
+                    >
+
+                        Apparel
+
+                    </button>
+
+                    <!-- Gifts -->
+
+                    <button
+                        type="button"
+                        class="category-card"
+                        data-category="Gifts"
+                    >
+
+                        Gifts
+
+                    </button>
+
+                    <!-- Printing -->
+
+                    <button
+                        type="button"
+                        class="category-card"
+                        data-category="Printing"
+                    >
+
+                        Printing
+
+                    </button>
+
+                    <!-- Merchandise -->
+
+                    <button
+                        type="button"
+                        class="category-card"
+                        data-category="Merchandise"
+                    >
+
+                        Merchandise
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================================
+             PRODUCTS
+        ================================================== -->
+
+        <section
+            class="products"
+            id="shop"
+        >
+
+            <div class="container">
+
+                <!-- Product section heading -->
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            OUR PRODUCTS
+                        </p>
+
+                        <h2>
+                            Featured Products
+                        </h2>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="view-all-button"
+                        id="view-all-button"
+                    >
+
+                        View All
+
+                    </button>
+
+                </div>
+
+                <!-- =================================================
+                     PRODUCT GRID
+                ================================================== -->
+
+                <div
+                    id="product-grid"
+                    class="product-grid"
+                >
+
+                    <!-- Products generated by JavaScript -->
+
+                </div>
+
+                <!-- =================================================
+                     EMPTY PRODUCT STATE
+                ================================================== -->
+
+                <div
+                    id="empty-products"
+                    class="empty-products"
+                    hidden
+                >
+
+                    <p>
+                        No products found.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             ADDED: PRAISE WITH PRAISE SHOP
+        ====================================================== -->
+
+        <section
+            class="pwp-shop"
+            id="pwp-shop"
+        >
+
+            <div class="container">
+
+                <!-- Section heading -->
+
+                <p class="section-label">
+                    PRAISE WITH PRAISE
+                </p>
+
+                <h2>
+                    PWP Shop
+                </h2>
+
+                <p class="pwp-shop-sub">
+
+                    Wear the sound. Carry the mission.
+                    Shop P-Encounter, Live Recordings,
+                    PWP &amp; Missions merchandise.
+
+                </p>
+
+                <!-- =================================================
+                     CURRENCY SELECTOR
+                ================================================== -->
+
+                <div class="one-currency-bar">
+
+                    <label for="currency-select">
+                        Currency:
+                    </label>
+
+                    <select
+                        id="currency-select"
+                        name="currency-select"
+                    >
+
+                        <option value="USD">
+                            USD — US Dollar ($)
+                        </option>
+
+                        <option value="KES">
+                            KES — Kenya Shillings (KSh)
+                        </option>
+
+                        <option value="EUR">
+                            EUR — Euro (€)
+                        </option>
+
+                        <option value="GBP">
+                            GBP — British Pound (£)
+                        </option>
+
+                        <option value="NGN">
+                            NGN — Naira (₦)
+                        </option>
+
+                        <option value="ZAR">
+                            ZAR — Rand (R)
+                        </option>
+
+                        <option value="UGX">
+                            UGX — Uganda Shilling
+                        </option>
+
+                        <option value="TZS">
+                            TZS — Tanzania Shilling
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- =================================================
+                     FILTER BUTTONS
+                ================================================== -->
+
+                <div class="pwp-filters">
+
+                    <button
+                        type="button"
+                        class="pwp-filter-btn active"
+                        data-filter="all"
+                    >
+                        All
+                    </button>
+
+                    <button
+                        type="button"
+                        class="pwp-filter-btn"
+                        data-filter="p-encounter"
+                    >
+                        P-ENCOUNTER
+                    </button>
+
+                    <button
+                        type="button"
+                        class="pwp-filter-btn"
+                        data-filter="live"
+                    >
+                        LIVE RECORDINGS
+                    </button>
+
+                    <button
+                        type="button"
+                        class="pwp-filter-btn"
+                        data-filter="pwp"
+                    >
+                        PWP
+                    </button>
+
+                    <button
+                        type="button"
+                        class="pwp-filter-btn"
+                        data-filter="missions"
+                    >
+                        MISSIONS
+                    </button>
+
+                </div>
+
+                <!-- =================================================
+                     PWP PRODUCT GRID
+                ================================================== -->
+
+                <div
+                    id="pwp-products"
+                    class="product-grid"
+                >
+
+                    <!-- PWP Products generated by JavaScript -->
+
+                </div>
+
+                <!-- =================================================
+                     EMPTY PWP STATE
+                ================================================== -->
+
+                <div
+                    id="empty-pwp-products"
+                    class="empty-products"
+                    hidden
+                >
+
+                    <p>
+                        No PWP products found.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================================
+             ABOUT
+        ================================================== -->
+
+        <section
+            class="about-section"
+            id="about"
+        >
+
+            <div class="container">
+
+                <p class="section-label">
+                    ABOUT ONE
+                </p>
+
+                <h2>
+                    One platform for products,
+                    services and businesses.
+                </h2>
+
+                <p>
+
+                    ONE is designed to bring different
+                    businesses together through a simple,
+                    professional and flexible online
+                    commerce platform.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =================================================
+             CONTACT
+        ================================================== -->
+
+        <section
+            class="contact-section"
+            id="contact"
+        >
+
+            <div class="container">
+
+                <p class="section-label">
+                    CONTACT
+                </p>
+
+                <h2>
+                    Need something?
+                </h2>
+
+                <p>
+
+                    Get in touch with us and we'll help
+                    you find what you need.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p>
+                © 2026 ONE. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- =====================================================
+         ADDED: NOTIFICATION TOAST
+         Shows on Add to Cart / Currency / Filter
+    ====================================================== -->
+
+    <div
+        id="one-toast"
+        class="one-toast-wrap"
+        role="status"
+        aria-live="polite"
+    >
+        <span class="one-toast-icon">✓</span>
+        <span class="one-toast-text" id="one-toast-text">Added to cart</span>
+    </div>
+
+    <!-- =====================================================
+         JAVASCRIPT - ONLY 3 FILES, NO DUPLICATES
+    ====================================================== -->
+
+    <script src="data.js"></script>
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+
+    <!-- =====================================================
+         ADDED: NOTIFICATION LOGIC ONLY
+         No pwpProducts / currencyRates here - they are in products.js
+         No renderPWP here - it is in app.js
+    ====================================================== -->
+
+    <script>
+
+        // =================================================
+        // NOTIFICATION - Show toast
+        // Usage: showNotification("Added to cart")
+        // =================================================
+
+        let oneToastTimer = null;
+
+        function showNotification(message, icon)
+        {
+            const toast =
+                document.getElementById("one-toast");
+
+            const text =
+                document.getElementById("one-toast-text");
+
+            const iconEl =
+                toast ? toast.querySelector(".one-toast-icon") : null;
+
+            if (!toast || !text)
+            {
+                return;
+            }
+
+            text.textContent = message || "Done";
+
+            if (iconEl)
+            {
+                iconEl.textContent = icon || "✓";
+            }
+
+            toast.classList.add("show");
+
+            if (oneToastTimer)
+            {
+                clearTimeout(oneToastTimer);
+            }
+
+            oneToastTimer = setTimeout(function()
+            {
+                toast.classList.remove("show");
+            }, 2600);
+        }
+
+        window.showNotification = showNotification;
+
+        // =================================================
+        // NOTIFICATION - Wrap Add to Cart
+        // Shows product name + pulses cart badge
+        // =================================================
+
+        document.addEventListener("DOMContentLoaded", function()
+        {
+            // Wait for app.js to set window.addToCart
+            setTimeout(function()
+            {
+                if (typeof window.addToCart !== "function")
+                {
+                    return;
+                }
+
+                const originalAddToCart = window.addToCart;
+
+                window.addToCart = function(productId)
+                {
+                    originalAddToCart(productId);
+
+                    // Find product name for toast
+                    let name = "Product";
+                    let list = [];
+
+                    if (typeof allProducts !== "undefined")
+                    {
+                        list = allProducts;
+                    }
+                    else if (typeof products !== "undefined")
+                    {
+                        list = products;
+                    }
+
+                    const found = list.find(function(p)
+                    {
+                        return String(p.id) === String(productId);
+                    });
+
+                    if (found && found.name)
+                    {
+                        name = found.name;
+                    }
+
+                    showNotification("Added to cart — " + name, "✓");
+
+                    // Pulse cart badge
+                    const badge =
+                        document.getElementById("cart-count");
+
+                    if (badge)
+                    {
+                        badge.classList.remove("pulse");
+                        void badge.offsetWidth;
+                        badge.classList.add("pulse");
+                    }
+                };
+
+            }, 100);
+        });
+
+        // =================================================
+        // NOTIFICATION - Currency changed
+        // =================================================
+
+        document.addEventListener("DOMContentLoaded", function()
+        {
+            const curSel =
+                document.getElementById("currency-select");
+
+            if (!curSel)
+            {
+                return;
+            }
+
+            curSel.addEventListener("change", function()
+            {
+                showNotification(
+                    "Currency changed to " + curSel.value,
+                    "¤"
+                );
+            });
+        });
+
+        // =================================================
+        // NOTIFICATION - PWP Filter clicked
+        // =================================================
+
+        document.addEventListener("DOMContentLoaded", function()
+        {
+            document.querySelectorAll(".pwp-filter-btn").forEach(function(btn)
+            {
+                btn.addEventListener("click", function()
+                {
+                    showNotification(
+                        "Showing: " + btn.textContent.trim(),
+                        "◈"
+                    );
+                });
+            });
+        });
+
+        // =================================================
+        // NOTIFICATION - Hero buttons
+        // =================================================
+
+        document.addEventListener("DOMContentLoaded", function()
+        {
+            const shopNow =
+                document.getElementById("shop-now-button");
+
+            if (shopNow)
+            {
+                shopNow.addEventListener("click", function()
+                {
+                    document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+                });
+            }
+
+            const explore =
+                document.getElementById("explore-button");
+
+            if (explore)
+            {
+                explore.addEventListener("click", function()
+                {
+                    document.getElementById("categories").scrollIntoView({ behavior: "smooth" });
+                });
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
